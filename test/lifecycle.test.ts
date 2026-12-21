@@ -87,6 +87,8 @@ it("closes open tool and turn runs on session_shutdown", async () => {
   }
   const toolId = [...posted.entries()].find(([, info]) => info.run_type === "tool")?.[0]!;
   expect(patches.get(toolId)?.[0]?.error).toBe("Pi session shut down before tool_execution_end");
+  const turnId = [...posted.entries()].find(([, info]) => info.name.startsWith("Pi turn"))?.[0]!;
+  expect(patches.get(turnId)?.[0]?.error).toBe("Pi session shut down before turn_end");
 });
 
 it("closes open child runs when a new before_agent_start replaces an active run", async () => {
@@ -119,4 +121,6 @@ it("closes open child runs when a new before_agent_start replaces an active run"
   }
   const toolId = postedEntries.find(([, info]) => info.run_type === "tool")?.[0]!;
   expect(patches.get(toolId)?.[0]?.error).toBe("Trace replaced by a new Pi run");
+  const turnId = postedEntries.find(([, info]) => info.name.startsWith("Pi turn"))?.[0]!;
+  expect(patches.get(turnId)?.[0]?.error).toBe("Trace replaced by a new Pi run");
 });
